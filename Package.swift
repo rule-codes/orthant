@@ -11,10 +11,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Orthant", targets: ["Orthant"]),
-
-        .library(name: "Orthant Foundation Integration", targets: ["Orthant Foundation Integration"]),
-        .library(name: "Orthant Test Support", targets: ["Orthant Test Support"]),
+        .library(name: "Orthant", targets: ["Orthant"])
     ],
     dependencies: [
 
@@ -41,27 +38,10 @@ let package = Package(
             ],
             path: "Sources/Orthant"
         ),
-
-        .target(
-            name: "Orthant Foundation Integration",
-            dependencies: [
-                .target(name: "Orthant")
-            ],
-            path: "Sources/Orthant Foundation Integration"
-        ),
-        .target(
-            name: "Orthant Test Support",
-            dependencies: [
-                .target(name: "Orthant"),
-                .product(name: "Ordinal", package: "ordinal"),
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Orthant Tests",
             dependencies: [
-                .target(name: "Orthant"),
-                .target(name: "Orthant Test Support"),
+                .target(name: "Orthant")
             ],
             path: "Tests/Orthant Tests"
         ),

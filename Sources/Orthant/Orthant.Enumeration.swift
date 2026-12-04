@@ -25,7 +25,7 @@ extension Orthant.Enumeration {
 extension Orthant.Enumeration {
     @inlinable
     public func element(at ordinal: Ordinal) -> Orthant? {
-        guard ordinal.rawValue < count.rawValue else { return nil }
+        guard ordinal < count else { return nil }
         return Orthant(_ordinal: ordinal)
     }
 }
@@ -33,6 +33,6 @@ extension Orthant.Enumeration {
 extension Orthant.Enumeration: Swift::Sequence {
     @inlinable
     public func makeIterator() -> Iterator {
-        Iterator(end: count.rawValue)
+        Iterator(end: count)
     }
 }

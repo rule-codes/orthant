@@ -37,16 +37,16 @@ extension Orthant {
 
     @inlinable
     public static func == (lhs: Orthant, rhs: Orthant) -> Bool {
-        for index in 0..<N where lhs.directions[index] != rhs.directions[index] { return false }
-        return true
+        lhs.directions.indices.allSatisfy { index in lhs.directions[index] == rhs.directions[index] }
     }
 
     @inlinable
     public static func < (lhs: Orthant, rhs: Orthant) -> Bool {
-        for index in 0..<N where lhs.directions[index] != rhs.directions[index] {
-            return lhs.directions[index] < rhs.directions[index]
+        let first = lhs.directions.indices.first { index in
+            lhs.directions[index] != rhs.directions[index]
         }
-        return false
+        guard let index = first else { return false }
+        return lhs.directions[index] < rhs.directions[index]
     }
 
     @inlinable
@@ -76,10 +76,12 @@ extension Orthant {
     @inlinable
     public var ordinal: Ordinal {
         get throws(Error) {
-            var bits: UInt = 0
-            for index in 0..<N where directions[index] == .negative {
-                guard index < UInt.bitWidth else { throw .ordinalOverflow }
-                bits |= UInt(1) << index
+            let unrepresentable = directions.indices.contains { index in
+                index >= UInt.bitWidth && directions[index] == .negative
+            }
+            guard !unrepresentable else { throw .ordinalOverflow }
+            let bits = directions.indices.reduce(UInt(0)) { bits, index in
+                directions[index] == .negative ? bits | UInt(1) << index : bits
             }
             return Ordinal(bits)
         }

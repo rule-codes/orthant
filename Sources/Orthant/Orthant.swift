@@ -60,7 +60,7 @@ extension Orthant {
 
     @inlinable
     public func hash(into hasher: inout Hasher) {
-        (0..<N).forEach { index in hasher.combine(directions[index].sign) }
+        for index in (0..<N) { hasher.combine(directions[index].sign) }
     }
 }
 
@@ -125,7 +125,7 @@ extension Orthant {
         @inlinable
         public func encode(to encoder: any Encoder) throws {
             var container = encoder.unkeyedContainer()
-            try (0..<N).forEach { index in try container.encode(directions[index]) }
+            for index in (0..<N) { try container.encode(directions[index]) }
         }
     }
 #endif

@@ -1,6 +1,6 @@
 # orthant
 
-Use this package when you need to name one of the 2^N regions that the coordinate axes cut out of an `N`-dimensional space, with the dimension as a generic parameter. Each region is a choice of positive or negative sense on every axis. Start from `Orthant<N>`, and use `Orthant<N>.allCases` to visit every orthant of a dimension. When the dimension is fixed at 2 or 3 and you want named cases to switch over, use the quadrant and octant types from swift-sector instead. For the sense along a single axis, use `Direction` from swift-direction.
+Use this package when you need to name one of the 2^N regions that the coordinate axes cut out of an `N`-dimensional space, with the dimension as a generic parameter. Each region is a choice of positive or negative sense on every axis. Start from `Orthant<N>`, and use `Orthant<N>.allCases` to visit every orthant of a dimension. When the dimension is fixed at 2 or 3 and you want named cases to switch over, use the quadrant and octant types from sector instead. For the sense along a single axis, use `Direction` from direction.
 
 ## Laws
 

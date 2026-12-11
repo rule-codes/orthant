@@ -41,6 +41,15 @@ extension `Orthant enumeration Tests` {
             #expect(cases.element(at: Ordinal(UInt.max)) == nil)
         }
 
+        @Test func `Enumeration follows ascending ordinals, which is not the order of <`() throws {
+            let cases = try Array(Orthant<2>.allCases)
+            #expect(try cases.map { try $0.ordinal } == [0, 1, 2, 3])
+            #expect(cases.first == Orthant<2>(repeating: .positive))
+            #expect(cases.last == Orthant<2>(repeating: .negative))
+            #expect(cases != cases.sorted())
+            #expect(cases.sorted().first == Orthant<2>(repeating: .negative))
+        }
+
         @Test func `Zero dimensional iteration yields once and stays exhausted`() throws {
             var iterator = try Orthant<0>.allCases.makeIterator()
             #expect(iterator.next() == Orthant<0>(repeating: .positive))

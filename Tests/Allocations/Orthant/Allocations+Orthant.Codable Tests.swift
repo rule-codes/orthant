@@ -5,13 +5,15 @@
     import Testing
 
     extension Allocations {
-        static let encodedOrthant = try! JSONEncoder().encode(Self.second)
+        static let encodedOrthant: Data = {
+            do { return try JSONEncoder().encode(Self.second) } catch { return Data() }
+        }()
 
         @Test
         func `Orthant encode by hand`() {
             let encoder = JSONEncoder()
             Self.record("Orthant.encode(to:)", expected: 40) {
-                Benchmark.consume(try? encoder.encode(Self.second))
+                do { Benchmark.consume(try encoder.encode(Self.second)) } catch {}
             }
         }
 
@@ -19,7 +21,7 @@
         func `Orthant decode by hand`() {
             let decoder = JSONDecoder()
             Self.record("Orthant.init(from:)", expected: 42) {
-                Benchmark.consume(try? decoder.decode(Orthant<3>.self, from: Self.encodedOrthant))
+                do { Benchmark.consume(try decoder.decode(Orthant<3>.self, from: Self.encodedOrthant)) } catch {}
             }
         }
     }

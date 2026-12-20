@@ -46,14 +46,14 @@
 
         @Test
         func `Orthant init directions by hand`() {
-            Self.record("Orthant.init(_:)", expected: 0) {
+            Self.record("Orthant.init(_: InlineArray<N, Direction>)", expected: 0) {
                 Benchmark.consume(Orthant<3>([.negative, .negative, .positive]))
             }
         }
 
         @Test
         func `Orthant init closure by hand`() {
-            Self.record("Orthant.init(_:)", expected: 0) {
+            Self.record("Orthant.init(_: (Int) -> Direction)", expected: 0) {
                 Benchmark.consume(Orthant<3> { index in index == 1 ? .negative : .positive })
             }
         }

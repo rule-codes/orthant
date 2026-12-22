@@ -4,6 +4,13 @@ Use this package when you need to name one of the 2^N regions that the coordinat
 
 Class: atom.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/orthant", branch: "main")`
+- `.product(name: "Orthant", package: "orthant")`
+
 ## Products
 
 - `Orthant` (library)

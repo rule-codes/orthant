@@ -132,3 +132,17 @@ extension `Orthant Tests`.`Orthant ordering compares directions lexicographicall
         #expect(pm > mm)
     }
 }
+
+extension `Orthant Tests` {
+    @Suite(.timeLimit(.minutes(1)))
+    struct `Orthants order by their first differing axis` {
+        @Test
+        func `An orthant is at most and at least itself, and the two inclusive orders mirror each other`() {
+            let negative = Orthant<2>(repeating: .negative)
+            let positive = Orthant<2>(repeating: .positive)
+            #expect(negative <= negative && negative >= negative)
+            #expect(negative <= positive && !(positive <= negative))
+            #expect(positive >= negative && !(negative >= positive))
+        }
+    }
+}

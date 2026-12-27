@@ -21,7 +21,7 @@ extension Orthant.Enumeration.Iterator: Swift::IteratorProtocol {
     public mutating func next() -> Orthant<N>? {
         guard current < end else { return nil }
         let orthant = Orthant<N>(_ordinal: current)
-        current += Cardinal.one
+        current = current.successor.saturating()
         return orthant
     }
 }

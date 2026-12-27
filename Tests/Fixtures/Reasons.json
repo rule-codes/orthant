@@ -1,0 +1,23 @@
+[
+  {
+    "place": "Sources/Orthant/Orthant.swift opposite index",
+    "digest": "a6bb0390a511f613-c3791b89860e24fb",
+    "claim": "safe",
+    "reason": "InlineArray<N, Direction> calls the closure once for each index from 0 up to N, and Orthant declares directions as InlineArray<N, Direction>. A loop over the indices of a copy, which the tool can prove, took 33% longer at 16 dimensions.",
+    "writer": 9903
+  },
+  {
+    "place": "Sources/Orthant/Orthant.swift == index",
+    "digest": "e5b841f0281aced3-724c811f3dc548fd",
+    "claim": "safe",
+    "reason": "The loop runs over lhs.directions.indices. Orthant declares directions as InlineArray<N, Direction>, and both orthants have the same N, so each index of one is an index of the other.",
+    "writer": 9903
+  },
+  {
+    "place": "Sources/Orthant/Orthant.swift < index",
+    "digest": "0c33f815c1354e63-724c811f3dc548fd",
+    "claim": "safe",
+    "reason": "The loop runs over lhs.directions.indices. Orthant declares directions as InlineArray<N, Direction>, and both orthants have the same N, so each index of one is an index of the other.",
+    "writer": 9903
+  }
+]

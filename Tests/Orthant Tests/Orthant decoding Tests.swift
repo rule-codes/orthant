@@ -50,6 +50,13 @@ extension `Orthant decoding Tests` {
             }
         }
 
+        @Test func `A negative dimension decodes from nothing`() {
+            func decode<let N: Int>(_: [N of Direction].Type) throws -> Orthant<N> {
+                try JSONDecoder().decode(Orthant<N>.self, from: Data("[]".utf8))
+            }
+            #expect(throws: DecodingError.self) { _ = try decode([-1 of Direction].self) }
+        }
+
         @Test func `Zero dimensions contain one self opposite orthant`() throws {
             let empty = Orthant<0>(repeating: .positive)
             #expect(try Orthant<0>.count == 1)

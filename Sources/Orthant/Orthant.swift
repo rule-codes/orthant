@@ -37,16 +37,19 @@ extension Orthant {
 
     @inlinable
     public static func == (lhs: Orthant, rhs: Orthant) -> Bool {
-        lhs.directions.indices.allSatisfy { index in lhs.directions[index] == rhs.directions[index] }
+        for index in lhs.directions.indices {
+            if lhs.directions[index] != rhs.directions[index] { return false }
+        }
+        return true
     }
 
     @inlinable
     public static func < (lhs: Orthant, rhs: Orthant) -> Bool {
-        let first = lhs.directions.indices.first { index in
-            lhs.directions[index] != rhs.directions[index]
+        for index in lhs.directions.indices {
+            let (left, right) = (lhs.directions[index], rhs.directions[index])
+            if left != right { return left < right }
         }
-        guard let index = first else { return false }
-        return lhs.directions[index] < rhs.directions[index]
+        return false
     }
 
     @inlinable
@@ -60,7 +63,7 @@ extension Orthant {
 
     @inlinable
     public func hash(into hasher: inout Hasher) {
-        for index in (0..<N) { hasher.combine(directions[index].sign) }
+        for index in directions.indices { hasher.combine(directions[index].sign) }
     }
 }
 
@@ -76,12 +79,10 @@ extension Orthant {
     @inlinable
     public var ordinal: Ordinal {
         get throws(Error) {
-            let unrepresentable = directions.indices.contains { index in
-                index >= UInt.bitWidth && directions[index] == .negative
-            }
-            guard !unrepresentable else { throw .ordinalOverflow }
-            let bits = directions.indices.reduce(UInt(0)) { bits, index in
-                directions[index] == .negative ? bits | UInt(1) << index : bits
+            var bits = UInt(0)
+            for index in directions.indices where directions[index] == .negative {
+                guard index < UInt.bitWidth else { throw .ordinalOverflow }
+                bits |= UInt(1) << index
             }
             return Ordinal(bits)
         }
@@ -113,6 +114,12 @@ extension Orthant {
         @inlinable
         public init(from decoder: any Decoder) throws {
             var container = try decoder.unkeyedContainer()
+            guard N >= 0 else {
+                throw DecodingError.dataCorruptedError(
+                    in: container,
+                    debugDescription: "No orthant has \(N) directions"
+                )
+            }
             self.init(try InlineArray<N, Direction> { _ in try container.decode(Direction.self) })
             guard container.isAtEnd else {
                 throw DecodingError.dataCorruptedError(
@@ -125,7 +132,7 @@ extension Orthant {
         @inlinable
         public func encode(to encoder: any Encoder) throws {
             var container = encoder.unkeyedContainer()
-            for index in (0..<N) { try container.encode(directions[index]) }
+            for index in directions.indices { try container.encode(directions[index]) }
         }
     }
 #endif

@@ -1,4 +1,5 @@
 import Orthant
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 enum `Orthant Tests` {}
@@ -134,7 +135,7 @@ extension `Orthant Tests`.`Orthant ordering compares directions lexicographicall
 }
 
 extension `Orthant Tests` {
-    @Suite(.timeLimit(.minutes(1)))
+    @Suite(.hang)
     struct `Orthants order by their first differing axis` {
         @Test
         func `An orthant is at most and at least itself, and the two inclusive orders mirror each other`() {

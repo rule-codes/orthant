@@ -38,7 +38,7 @@ extension `Orthant enumeration Tests` {
                 #expect(try cases.element(at: orthant.ordinal) == orthant)
             }
             #expect(cases.element(at: 8) == nil)
-            #expect(cases.element(at: Ordinal(UInt.max)) == nil)
+            #expect(cases.element(at: Ordinal.max) == nil)
         }
 
         @Test func `Enumeration follows ascending ordinals, which is not the order of <`() throws {
@@ -97,13 +97,13 @@ extension `Orthant enumeration Tests` {
             #expect(throws: FullWord.Error.countOverflow) { try FullWord.allCases }
             let last = FullWord(repeating: .negative)
             #expect(try last.ordinal.rawValue == UInt.max)
-            #expect(try FullWord(ordinal: Ordinal(UInt.max)) == last)
+            #expect(try FullWord(ordinal: Ordinal.max) == last)
             #expect(try FullWord(repeating: .positive).ordinal == 0)
         }
 
         @Test func `High dimensional values reject only inexact ordinal conversions`() throws {
             #expect(throws: Orthant<128>.Error.countOverflow) { try Orthant<128>.allCases }
-            let representable = try Orthant<128>(ordinal: Ordinal(UInt.max))
+            let representable = try Orthant<128>(ordinal: Ordinal.max)
             #expect(try representable.ordinal.rawValue == UInt.max)
             #expect(representable.directions[UInt.bitWidth - 1] == .negative)
             #expect(representable.directions[UInt.bitWidth] == .positive)
